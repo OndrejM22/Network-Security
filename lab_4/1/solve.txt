@@ -1,0 +1,11 @@
+tshark -r capture-1.pcap -Y 'btcommon.eir_ad.entry.device_name == "ENV-MeetingRoom"' -T fields -e btle.advertising_address | head -n 1
+
+tshark -r capture-1.pcap -Y 'btle.advertising_address == 58:2d:34:08:42:b9' -T fields -e frame.number -e btle.access_address -e btcommon.eir_ad.entry.device_name
+
+tshark -r capture-1.pcap -T fields -e frame.number -e btle.access_address | awk '!seen[$2]++'
+
+tshark -r capture-1.pcap -Y 'btle.access_address == 0xda0e3cb8 && btatt.opcode == 0x09' -V
+
+tshark -r capture-1.pcap -Y 'btle.access_address == 0xda0e3cb8 && btatt.opcode == 0x1b && btatt.handle == 0x0027' -T fields -e btatt.value > notifications.txt
+
+# Then run python script

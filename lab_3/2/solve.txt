@@ -1,0 +1,3 @@
+tshark -r capture-1.pcap -Y "wlan.fc.protected == 1 && wlan.fc.retry == 0" -T fields -E separator='|' -e wlan.ta -e wlan.ccmp.extiv -e data.data > packets.txt
+
+# Then run Python file

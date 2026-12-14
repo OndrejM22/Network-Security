@@ -1,0 +1,2 @@
+tshark -r capture-1.pcap -Y "btatt" -T fields -e btle.access_address -e btatt.opcode -e btatt.handle -e btatt.value
+# Then run tmp.py to recover key and server.py to finish the task
